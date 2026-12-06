@@ -6,25 +6,38 @@ class BirdLabelService {
   List<String> get labels => List.unmodifiable(_labels);
 
   Future<void> loadLabels() async {
-    final contents = await rootBundle.loadString('assets/models/label.txt');
+    try {
+      final data = await rootBundle.load('assets/models/labels.csv');
 
-    _labels = contents
-        .split('\n')
-        .map((line) => line.trim().replaceAll('\r', ''))
-        .where((line) => line.isNotEmpty)
-        .toList();
+      final csv = String.fromCharCodes(data.buffer.asUint8List());
 
-    if (_labels.length != 6362) {
-      throw Exception(
-        'Expected 6362 BirdNET labels, '
-        'but loaded ${_labels.length}.',
-      );
+      final lines = csv.split('\n');
+
+      final loadedLabels = <String>[];
+
+      for (final line in lines.skip(1)) {
+        if (line.trim().isEmpty) continue;
+
+        final cols = line.split(',');
+
+        if (cols.length > 3) {
+          loadedLabels.add(cols[3].trim());
+        }
+      }
+
+      _labels = loadedLabels;
+    } catch (e) {
+      print(e);
+      rethrow;
     }
   }
 
   String getLabel(int index) {
     if (index < 0 || index >= _labels.length) {
-      throw RangeError('Invalid BirdNET label index: $index');
+      throw RangeError(
+        'Invalid BirdNET label index: $index '
+        '(label count: ${_labels.length})',
+      );
     }
 
     return _labels[index];

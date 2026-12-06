@@ -90,8 +90,6 @@ class LocalStore {
     // Save recording information to Firestore.
     await _recordings.doc(recording.id).set(updatedRecording.toJson());
 
-    debugPrint('Recording uploaded to Firebase: ${recording.id}');
-
     return updatedRecording;
   }
 
@@ -119,7 +117,5 @@ class LocalStore {
 
     // Delete metadata from Firestore.
     await _recordings.doc(recording.id).delete();
-
-    debugPrint('Recording deleted from Firebase: ${recording.id}');
   }
 }

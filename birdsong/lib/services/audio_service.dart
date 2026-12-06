@@ -33,7 +33,7 @@ class AudioService {
     await _recorder.start(
       const RecordConfig(
         encoder: AudioEncoder.wav,
-        sampleRate: 48000,
+        sampleRate: 32000,
         numChannels: 1,
       ),
       path: _currentPath!,

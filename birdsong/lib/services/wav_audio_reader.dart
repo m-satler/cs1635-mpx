@@ -77,7 +77,7 @@ class WavAudioReader {
       throw Exception('WAV file is missing required audio information.');
     }
 
-    if (sampleRate != 48000) {
+    if (sampleRate != 32000) {
       throw Exception('Expected 48000 Hz audio, received $sampleRate Hz.');
     }
 

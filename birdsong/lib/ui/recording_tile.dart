@@ -27,6 +27,20 @@ class _RecordingTileState extends State<RecordingTile> {
   @override
   void initState() {
     super.initState();
+
+    _player.playerStateStream.listen((state) async {
+      if (!mounted) return;
+
+      if (state.processingState == ProcessingState.completed) {
+        await _player.pause();
+        await _player.seek(Duration.zero);
+
+        if (mounted) {
+          setState(() {});
+        }
+      }
+    });
+
     _loadAudio();
   }
 
@@ -138,10 +152,6 @@ class _RecordingTileState extends State<RecordingTile> {
                                 if (playing) {
                                   await _player.pause();
                                 } else {
-                                  if (_player.processingState ==
-                                      ProcessingState.completed) {
-                                    await _player.seek(Duration.zero);
-                                  }
                                   await _player.play();
                                 }
                               },
