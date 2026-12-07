@@ -28,6 +28,7 @@ class RecordingVm extends ChangeNotifier {
   List<Recording> get recordings => List.unmodifiable(_recordings);
 
   Timer? _timer;
+  final Stopwatch _stopwatch = Stopwatch();
 
   String get formattedDuration {
     final minutes = _durationSeconds ~/ 60;
@@ -37,7 +38,7 @@ class RecordingVm extends ChangeNotifier {
         '${seconds.toString().padLeft(2, '0')}';
   }
 
-  // Load existing recordings
+  // Load saved recordings
   Future<void> init() async {
     _busy = true;
     _error = null;
@@ -45,6 +46,9 @@ class RecordingVm extends ChangeNotifier {
 
     try {
       _recordings = await _store.readRecordings();
+
+      // Most recent recordings first
+      _recordings.sort((a, b) => b.recordedAt.compareTo(a.recordedAt));
     } catch (e) {
       _error = 'Could not load recordings: $e';
     } finally {
@@ -53,25 +57,30 @@ class RecordingVm extends ChangeNotifier {
     }
   }
 
-  // Start a new recording
+  // Start recording
   Future<void> startRecording() async {
     if (_isRecording || _busy) return;
 
     _error = null;
     _durationSeconds = 0;
+    notifyListeners();
 
     try {
       await _audio.startRecording();
 
+      _stopwatch.reset();
+      _stopwatch.start();
+
       _isRecording = true;
 
-      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-        _durationSeconds++;
+      _timer = Timer.periodic(const Duration(milliseconds: 250), (_) {
+        _durationSeconds = _stopwatch.elapsed.inSeconds;
         notifyListeners();
       });
 
       notifyListeners();
     } catch (e) {
+      _stopwatch.stop();
       _error = 'Could not start recording: $e';
       notifyListeners();
     }
@@ -83,6 +92,9 @@ class RecordingVm extends ChangeNotifier {
 
     _timer?.cancel();
     _timer = null;
+
+    _stopwatch.stop();
+    _durationSeconds = _stopwatch.elapsed.inSeconds;
 
     try {
       final path = await _audio.stopRecording();
@@ -104,18 +116,38 @@ class RecordingVm extends ChangeNotifier {
 
       _isRecording = false;
       _durationSeconds = 0;
+      _stopwatch.reset();
     } catch (e) {
       _error = 'Could not save recording: $e';
       _isRecording = false;
       _durationSeconds = 0;
+      _stopwatch.reset();
     } finally {
       notifyListeners();
     }
   }
 
+  // Delete a recording and its audio file
+  Future<void> removeRecording(Recording recording) async {
+    try {
+      await _audio.deleteRecording(recording.filePath);
+
+      _recordings.removeWhere((r) => r.id == recording.id);
+
+      await _store.writeRecordings(_recordings);
+
+      _error = null;
+    } catch (e) {
+      _error = 'Could not delete recording: $e';
+    }
+
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _stopwatch.stop();
     _audio.dispose();
     super.dispose();
   }
