@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../services/birdnet_service.dart';
-import '../services/bird_label_service.dart';
 import 'services/audio_service.dart';
+import 'services/birdnet_service.dart';
+import 'services/bird_label_service.dart';
+
 import 'storage/local_store.dart';
 import 'viewmodels/recording_vm.dart';
 import 'ui/home_screen.dart';
