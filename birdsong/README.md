@@ -1,6 +1,7 @@
 # birdsong
 
 A new Flutter project.
+Uses BirdNET-Lite: CC BY-NC-SA 4.0
 
 ## Getting Started
 
