@@ -57,6 +57,7 @@ class _RecordingTileState extends State<RecordingTile> {
 
   @override
   Widget build(BuildContext context) {
+    final identification = widget.recording.topIdentification;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       elevation: 1,
@@ -83,16 +84,21 @@ class _RecordingTileState extends State<RecordingTile> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Placeholder bird identification
-                  const Text(
-                    'American Robin',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  Text(
+                    identification?.commonName ?? 'Identifying...',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
                   ),
 
                   const SizedBox(height: 2),
 
-                  const Text(
-                    '94% Confidence',
-                    style: TextStyle(
+                  Text(
+                    identification == null
+                        ? 'Awaiting identification'
+                        : '${(identification.confidence * 100).toStringAsFixed(0)}% Confidence',
+                    style: const TextStyle(
                       color: Color(0xFF397653),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
