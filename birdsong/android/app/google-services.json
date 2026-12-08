@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "706118825314",
+    "project_id": "birdsong-c898d",
+    "storage_bucket": "birdsong-c898d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:706118825314:android:23459a518bb0fe6625e83b",
+        "android_client_info": {
+          "package_name": "com.example.birdsong"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0SRy7yzIX9udQUUidEIdOzzoV0Wk-uhI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
