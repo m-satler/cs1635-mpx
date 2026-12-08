@@ -21,9 +21,7 @@ class Recording {
   BirdIdentification? get topIdentification {
     if (identifications.isEmpty) return null;
 
-    return identifications.reduce(
-      (a, b) => a.confidence >= b.confidence ? a : b,
-    );
+    return identifications.reduce((a, b) => a.score >= b.score ? a : b);
   }
 
   factory Recording.fromJson(Map<String, dynamic> json) {

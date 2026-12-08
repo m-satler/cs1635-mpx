@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../services/birdnet_service.dart';
+import '../services/bird_label_service.dart';
 import 'services/audio_service.dart';
 import 'storage/local_store.dart';
 import 'viewmodels/recording_vm.dart';
 import 'ui/home_screen.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final BirdNetService birdNet;
+  final BirdLabelService labels;
+
+  const MyApp({super.key, required this.birdNet, required this.labels});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => RecordingVm(AudioService(), LocalStore()),
+      create: (_) => RecordingVm(AudioService(), LocalStore(), birdNet, labels),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'BirdSong',

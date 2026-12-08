@@ -40,3 +40,7 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    implementation("org.tensorflow:tensorflow-lite-select-tf-ops:2.12.0")
+}

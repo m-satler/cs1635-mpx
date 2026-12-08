@@ -97,7 +97,7 @@ class _RecordingTileState extends State<RecordingTile> {
                   Text(
                     identification == null
                         ? 'Awaiting identification'
-                        : '${(identification.confidence * 100).toStringAsFixed(0)}% Confidence',
+                        : '${(identification.score * 100).toStringAsFixed(0)}% Confidence',
                     style: const TextStyle(
                       color: Color(0xFF397653),
                       fontSize: 12,

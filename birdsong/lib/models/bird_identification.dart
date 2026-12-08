@@ -1,40 +1,49 @@
-
 class BirdIdentification {
-  final String commonName;
   final String scientificName;
-  final double confidence;
-  final double startTimeSeconds;
-  final double endTimeSeconds;
+  final String commonName;
+  final double score;
 
   const BirdIdentification({
-    required this.commonName,
     required this.scientificName,
-    required this.confidence,
-    required this.startTimeSeconds,
-    required this.endTimeSeconds,
+    required this.commonName,
+    required this.score,
   });
+
+  // Display score as a percentage.
+  String get confidencePercentage => '${(score * 100).toStringAsFixed(1)}%';
+
+  // Parse one line from BirdNET's label.txt.
+  factory BirdIdentification.fromLabel(String label, double score) {
+    final separator = label.indexOf('_');
+
+    if (separator == -1) {
+      return BirdIdentification(
+        scientificName: label.trim(),
+        commonName: label.trim(),
+        score: score,
+      );
+    }
+
+    return BirdIdentification(
+      scientificName: label.substring(0, separator).trim(),
+      commonName: label.substring(separator + 1).trim(),
+      score: score,
+    );
+  }
+
+  factory BirdIdentification.fromJson(Map<String, dynamic> json) {
+    return BirdIdentification(
+      scientificName: json['scientificName'] as String,
+      commonName: json['commonName'] as String,
+      score: (json['score'] as num).toDouble(),
+    );
+  }
 
   Map<String, dynamic> toJson() {
     return {
-      'commonName': commonName,
       'scientificName': scientificName,
-      'confidence': confidence,
-      'startTimeSeconds': startTimeSeconds,
-      'endTimeSeconds': endTimeSeconds,
+      'commonName': commonName,
+      'score': score,
     };
-  }
-
-  factory BirdIdentification.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return BirdIdentification(
-      commonName: json['commonName'] as String,
-      scientificName: json['scientificName'] as String,
-      confidence: (json['confidence'] as num).toDouble(),
-      startTimeSeconds:
-          (json['startTimeSeconds'] as num).toDouble(),
-      endTimeSeconds:
-          (json['endTimeSeconds'] as num).toDouble(),
-    );
   }
 }
